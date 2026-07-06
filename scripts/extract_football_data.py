@@ -71,6 +71,7 @@ def main():
 
     write_ndjson(matches, output_file)
     logger.info(f"Raw data written to: {output_file}")
+    print(output_file)
 
 
 if __name__ == "__main__":
