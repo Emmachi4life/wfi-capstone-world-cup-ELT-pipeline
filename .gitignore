@@ -2,3 +2,6 @@
 __pycache__/
 *.pyc
 data/
+.gcp/
+config/airflow.cfg
+logs/
