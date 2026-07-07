@@ -97,6 +97,8 @@ The entire flow above is triggered by a single Airflow DAG (`wfi_capstone_pipeli
 
 Tasks run in strict sequence (`extract_matches >> upload_to_gcs >> load_raw_to_bigquery >> run_staging_sql >> run_gold_sql`), with dynamic filenames passed between tasks via Airflow XCom.
 
+![Successful DAG Run](image/dags_run.png)
+
 ---
 
 ## Data Model
@@ -124,6 +126,7 @@ A set of validation queries were run against the pipeline's output to verify cor
 | No negative scores in staging | ✅ Pass |
 | No negative values in gold layer | ✅ Pass |
 
+![Sample Validation Query Result](image/sql_quries_qualitycheck_validations7.png)
 
 ---
 
