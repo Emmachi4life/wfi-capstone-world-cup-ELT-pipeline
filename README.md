@@ -183,3 +183,43 @@ This project involved debugging several real, non-obvious issues rather than fol
 - **BigQuery job-type operator selection**: Initially considered using `BigQueryInsertJobOperator` for the raw GCS-to-BigQuery load step, but switched to the purpose-built `GCSToBigQueryOperator` after identifying a documented Airflow issue affecting non-query job configurations in `BigQueryInsertJobOperator`.
 
 ---
+
+## Business Insights
+
+Using the gold and staging layers, the pipeline answers key analytical
+questions about the tournament (reflects the tournament's in-progress
+state at time of pipeline run; as of the time of this project, some knockout matches remain unplayed):
+
+| Question | Answer |
+
+![Sample Validation Query Result](image/Q1.png)
+![Sample Validation Query Result](image/Q2.png)
+![Sample Validation Query Result](image/Q3.png)
+![Sample Validation Query Result](image/Q4.png)
+![Sample Validation Query Result](image/Q5.png)
+![Sample Validation Query Result](image/Q6.png)
+![Sample Validation Query Result](image/Q7.png)
+
+
+
+
+### Standings Reconciliation
+
+A dedicated reconciliation table (`gold_data.standings_reconciliation`)
+compares WFI's own computed standings (`gold_data.team_performance`,
+derived from match results) against football-data.org's official
+Standings endpoint (`raw_data.wc_standings`, computed independently).
+
+**Finding:** the two do not match for any team. Investigation traced
+this to a real, structural cause rather than a bug: the official
+Standings endpoint reflects group-stage-only results, while WFI's
+computed table includes knockout-round wins for teams that advanced
+(confirmed by tracing Argentina's individual match records — 3
+group-stage matches plus 3 knockout matches, one of which is still
+unplayed). This demonstrates the pipeline correctly distinguishes
+between two genuinely different metrics — group standing vs.
+tournament-wide performance — rather than treating a mismatch as
+an unexplained error.
+
+
+---

@@ -1,9 +1,9 @@
 """
 gcs_upload.py
-Uploads a local NDJSON file to the wfi-capstone-raw-data GCS bucket.
+Uploads one or more local NDJSON files to the wfi-capstone-raw-data GCS bucket.
 
-Authentication uses Application Default Credentials, which were set up
-via `gcloud init`..
+Authentication uses Application Default Credentials, set up via
+`gcloud auth application-default login` (see Phase 5/7 setup).
 """
 
 import logging
@@ -37,17 +37,21 @@ def upload_file(local_path: Path, bucket_name: str, destination_blob_name: str) 
 
 def main():
     if len(sys.argv) < 2:
-        logger.error("Usage: python gcs_upload.py <path_to_local_file>")
+        logger.error("Usage: python gcs_upload.py <path_to_local_file> [<path2> <path3> ...]")
         sys.exit(1)
 
-    local_path = Path(sys.argv[1])
+    file_paths = sys.argv[1:]
 
-    if not local_path.exists():
-        logger.error(f"File not found: {local_path}")
-        sys.exit(1)
+    for file_arg in file_paths:
+        local_path = Path(file_arg)
 
-    destination_blob_name = f"raw/{local_path.name}"
-    upload_file(local_path, GCS_BUCKET_NAME, destination_blob_name)
+        if not local_path.exists():
+            logger.error(f"File not found: {local_path}")
+            sys.exit(1)
+
+        destination_blob_name = f"raw/{local_path.name}"
+        upload_file(local_path, GCS_BUCKET_NAME, destination_blob_name)
+        print(f"gs://{GCS_BUCKET_NAME}/{destination_blob_name}")
 
 
 if __name__ == "__main__":
