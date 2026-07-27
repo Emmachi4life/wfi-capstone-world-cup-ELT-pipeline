@@ -217,8 +217,8 @@ computed table includes knockout-round wins for teams that advanced
 (confirmed by tracing Argentina's individual match records — 3
 group-stage matches plus 3 knockout matches, one of which is still
 unplayed). This demonstrates the pipeline correctly distinguishes
-between two genuinely different metrics — group standing vs.
-tournament-wide performance — rather than treating a mismatch as
+between two genuinely different metrics group standing vs.
+tournament wide performance rather than treating a mismatch as
 an unexplained error.
 
 
